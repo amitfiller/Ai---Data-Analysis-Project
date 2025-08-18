@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)](https://github.com/yourusername/stock-analysis-project)
+[![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)](https://github.com/amitfiller/Ai---Data-Analysis-Project)
 
 > **Advanced stock market analysis tool combining real-time data, AI insights, and comprehensive reporting for informed investment decisions.**
 
@@ -58,8 +58,8 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/stock-analysis-project.git
-cd stock-analysis-project
+git clone https://github.com/amitfiller/Ai---Data-Analysis-Project.git
+cd Ai---Data-Analysis-Project
 ```
 
 ### 2. Set Up Virtual Environment
@@ -114,7 +114,7 @@ python src/app/main.py
 ## 📁 Project Structure
 
 ```
-stock-analysis-project/
+Ai---Data-Analysis-Project/
 ├── src/
 │   └── app/
 │       ├── main.py          # Main application entry point
@@ -180,9 +180,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **LinkedIn**: [Your LinkedIn Profile](https://linkedin.com/in/yourusername)
-- **GitHub**: [@yourusername](https://github.com/yourusername)
-- **Email**: your.email@example.com
+- **LinkedIn**: [Amit Filler](https://www.linkedin.com/in/amit-filler-8aa88928a)
+- **GitHub**: [@amitfiller](https://github.com/amitfiller)
+- **Email**: amitfiller2@gmail.com
 
 ---
 

@@ -7,17 +7,17 @@ from datetime import datetime
 from typing import Optional
 import pandas as pd
 
-def print_header(title: str, width: int = 62) -> None:
-    """Print a formatted header with the given title."""
-    print("\n" + "╔" + "═" * width + "╗")
-    print(f"║{title:^{width}}║")
-    print("╚" + "═" * width + "╝")
+def print_header(title: str) -> None:
+    """Print a formatted header with underline design."""
+    print("\n" + "=" * 60)
+    print(f"🚀 {title} 🚀")
+    print("=" * 60)
 
-def print_subheader(title: str, width: int = 52) -> None:
-    """Print a formatted subheader with the given title."""
-    print("\n" + "╔" + "═" * width + "╗")
-    print(f"║{title:^{width}}║")
-    print("╚" + "═" * width + "╝")
+def print_subheader(title: str) -> None:
+    """Print a formatted subheader with underline design."""
+    print("\n" + "-" * 50)
+    print(f"📋 {title}")
+    print("-" * 50)
 
 def print_data_status(df: Optional[pd.DataFrame] = None) -> None:
     """Print the current data status."""
@@ -94,9 +94,9 @@ def print_data_summary(df: pd.DataFrame) -> None:
 
 def print_exit_message() -> None:
     """Print the exit message."""
-    print(f"\n" + "╔" + "═" * 52 + "╗")
-    print("║              🚪 EXITING PROJECT 🚪                 ║")
-    print("╚" + "═" * 52 + "╝")
+    print(f"\n" + "=" * 50)
+    print("🚪 EXITING PROJECT 🚪")
+    print("=" * 50)
     
     print(f"\n💾  SAVING SETTINGS AND DATA...")
     print(f"   └─ All your work has been preserved")

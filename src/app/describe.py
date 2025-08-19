@@ -142,8 +142,10 @@ def plot_stock_data(df):
         # Set style
         plt.style.use('default')
         
-        # Create a large figure with 6 subplots (2 rows, 3 columns)
+        # Create a large figure with 5 subplots (2 rows, 3 columns for top row, 2 columns for bottom row)
         fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+        # Hide the last subplot (bottom-right) - we'll remove Moving Averages
+        axes[1, 2].set_visible(False)
         fig.suptitle('📊 Stock Data Analysis Dashboard', fontsize=18, fontweight='bold', y=0.98)
         
         # 1. Latest Prices Comparison (Top-Left)
@@ -274,48 +276,8 @@ def plot_stock_data(df):
                 axes[1, 1].text(0.5, 0.5, 'No RSI data available', ha='center', va='center', transform=axes[1, 1].transAxes)
                 axes[1, 1].set_title('📊 Latest RSI Values')
         
-        # 6. Moving Averages Comparison (Bottom-Right)
-        if 'Close' in df.columns and 'MA20' in df.columns:
-            latest_data = df.groupby('Ticker').agg({
-                'Close': 'last',
-                'MA20': 'last',
-                'MA200': 'last'
-            }).dropna()
-            
-            if len(latest_data) > 0:
-                latest_data = latest_data[np.isfinite(latest_data).all(axis=1)]
-                if len(latest_data) > 0:
-                    x = np.arange(len(latest_data))
-                    width = 0.25
-                    
-                    bars1 = axes[1, 2].bar(x - width, latest_data['Close'], width, label='Close Price', 
-                                           color='blue', alpha=0.7, edgecolor='black')
-                    bars2 = axes[1, 2].bar(x, latest_data['MA20'], width, label='MA20', 
-                                           color='red', alpha=0.7, edgecolor='black')
-                    bars3 = axes[1, 2].bar(x + width, latest_data['MA200'], width, label='MA200', 
-                                           color='orange', alpha=0.7, edgecolor='black')
-                    
-                    axes[1, 2].set_title('📈 Price & Moving Averages', fontweight='bold', fontsize=12)
-                    axes[1, 2].set_xlabel('Stocks', fontsize=10)
-                    axes[1, 2].set_ylabel('Price ($)', fontsize=10)
-                    axes[1, 2].set_xticks(x)
-                    axes[1, 2].set_xticklabels(latest_data.index, rotation=45, ha='right', fontsize=9)
-                    axes[1, 2].legend(fontsize=8)
-                    
-                    # Add value labels (only for Close Price to avoid clutter)
-                    for bar in bars1:
-                        height = bar.get_height()
-                        if np.isfinite(height):
-                            axes[1, 2].text(bar.get_x() + bar.get_width()/2., height + height*0.02,
-                                            f'${height:.0f}', ha='center', va='bottom', fontsize=7)
-                    
-                    axes[1, 2].grid(True, alpha=0.3)
-                else:
-                    axes[1, 2].text(0.5, 0.5, 'No valid MA data', ha='center', va='center', transform=axes[1, 2].transAxes)
-                    axes[1, 2].set_title('📈 Price & Moving Averages')
-            else:
-                axes[1, 2].text(0.5, 0.5, 'No MA data available', ha='center', va='center', transform=axes[1, 2].transAxes)
-                axes[1, 2].set_title('📈 Price & Moving Averages')
+        # 6. Moving Averages Comparison (Bottom-Right) - REMOVED
+        # This chart was removed because it wasn't displaying properly and isn't needed for 3 stocks
         
         # Adjust layout and display
         plt.tight_layout()
@@ -375,60 +337,8 @@ def plot_rsi_analysis(df):
         print(f"❌ Error generating RSI charts: {e}")
 
 def plot_moving_averages(df):
-    """Generate moving average analysis charts."""
-    try:
-        import matplotlib.pyplot as plt
-        import numpy as np
-        
-        # Get latest prices and moving averages for each stock
-        latest_data = df.groupby('Ticker').agg({
-            'Close': 'last',
-            'MA20': 'last',
-            'MA200': 'last'
-        }).dropna()
-        
-        if len(latest_data) > 0:
-            # Filter out infinite values
-            latest_data = latest_data[np.isfinite(latest_data).all(axis=1)]
-            if len(latest_data) > 0:
-                plt.figure(figsize=(16, 9))
-                
-                # Create grouped bar chart
-                x = np.arange(len(latest_data))
-                width = 0.25
-                
-                bars1 = plt.bar(x - width, latest_data['Close'], width, label='Close Price', 
-                               color='blue', alpha=0.7, edgecolor='black')
-                bars2 = plt.bar(x, latest_data['MA20'], width, label='MA20', 
-                               color='red', alpha=0.7, edgecolor='black')
-                bars3 = plt.bar(x + width, latest_data['MA200'], width, label='MA200', 
-                               color='orange', alpha=0.7, edgecolor='black')
-                
-                # Customize the chart
-                plt.title('📈 Latest Price & Moving Averages Comparison', fontsize=16, fontweight='bold')
-                plt.xlabel('Stocks', fontsize=12)
-                plt.ylabel('Price ($)', fontsize=12)
-                plt.xticks(x, latest_data.index, rotation=45, ha='right', fontsize=11)
-                plt.yticks(fontsize=10)
-                plt.legend(fontsize=10)
-                
-                # Add value labels on bars (only for Close Price to avoid clutter)
-                for bar in bars1:
-                    height = bar.get_height()
-                    if np.isfinite(height):
-                        plt.text(bar.get_x() + bar.get_width()/2., height + height*0.02,
-                                f'${height:.0f}', ha='center', va='bottom', fontsize=9, fontweight='bold')
-                
-                plt.grid(True, alpha=0.3)
-                plt.tight_layout()
-                plt.show(block=False)
-            else:
-                print("⚠️  No valid moving average data available for chart")
-        else:
-            print("⚠️  No moving average data available for chart")
-        
-    except Exception as e:
-        print(f"❌ Error generating MA charts: {e}")
+    """Generate moving average analysis charts - REMOVED."""
+    print("⚠️  Moving Averages chart has been removed (not needed for 3 stocks)")
 
 def plot_price_distribution(df):
     """Plot the distribution of stock prices."""

@@ -51,7 +51,7 @@ def print_chart_menu() -> None:
     print(f"   ├─ 3. 💰 Market Cap Analysis")
     print(f"   ├─ 4. 📊 P/E Ratio Distribution")
     print(f"   ├─ 5. 📉 RSI Analysis")
-    print(f"   ├─ 6. 📈 Moving Averages")
+    print(f"   ├─ 6. 📈 Moving Averages (Removed)")
     print(f"   ├─ 7. 🎨 All Charts (Dashboard)")
     print(f"   └─ 8. ↩️  Back to Main Menu")
 

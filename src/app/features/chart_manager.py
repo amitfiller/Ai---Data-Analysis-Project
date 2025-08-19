@@ -62,15 +62,9 @@ def create_rsi_chart(df: pd.DataFrame) -> bool:
         return False
 
 def create_moving_averages_chart(df: pd.DataFrame) -> bool:
-    """Create moving averages chart."""
-    try:
-        from describe import plot_moving_averages
-        plot_moving_averages(df)
-        print(f"✅  Moving Averages chart generated!")
-        return True
-    except Exception as e:
-        print(f"❌  Error: {e}")
-        return False
+    """Create moving averages chart - REMOVED."""
+    print(f"⚠️  Moving Averages chart has been removed (not needed for 3 stocks)")
+    return True
 
 def create_dashboard(df: pd.DataFrame) -> bool:
     """Create complete dashboard with all charts."""
@@ -83,7 +77,7 @@ def create_dashboard(df: pd.DataFrame) -> bool:
         print(f"   ├─ Market Cap Analysis 💰")
         print(f"   ├─ P/E Ratio Distribution 📈")
         print(f"   ├─ RSI Analysis 📉")
-        print(f"   └─ Moving Averages 📊")
+        print(f"   └─ Moving Averages 📊 (Removed)")
         print(f"\n   🎯 Dashboard is now displayed!")
         return True
     except Exception as e:

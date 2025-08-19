@@ -165,24 +165,8 @@ def generate_technical_summary(df):
                 tech_content.append(f"**{ticker}:** Average RSI: {rsi_mean:.2f} ({status})")
         tech_content.append("")
     
-    # Moving Averages
-    if 'MA20' in df.columns and 'Close' in df.columns:
-        tech_content.append("### Moving Averages Analysis:")
-        latest_data = df.groupby('Ticker').tail(1)
-        
-        for _, row in latest_data.iterrows():
-            ticker = row['Ticker']
-            close = row['Close']
-            ma20 = row.get('MA20')
-            
-            if not pd.isna(ma20):
-                if close > ma20:
-                    trend = "Above MA20 📈"
-                else:
-                    trend = "Below MA20 📉"
-                
-                tech_content.append(f"**{ticker}:** Close: ${close:.2f}, MA20: ${ma20:.2f} ({trend})")
-        tech_content.append("")
+    # Moving Averages - REMOVED
+    # This section was removed because the chart wasn't displaying properly
     
     return tech_content
 
